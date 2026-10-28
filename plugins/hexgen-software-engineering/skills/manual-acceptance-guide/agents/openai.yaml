@@ -1,4 +1,4 @@
 interface:
-  display_name: "中文人工验收手册"
-  short_description: "编写可直接照做且证据边界清晰的中文人工验收手册"
-  default_prompt: "使用 $manual-acceptance-guide 为当前变更编写一份作者可以直接照做的中文人工验收手册。"
+  display_name: "自动验收与必要人工清单"
+  short_description: "由 AI 完成可自动执行的验收，仅将不可替代的必要项交给人工"
+  default_prompt: "使用 $manual-acceptance-guide 处理当前变更的验收：在已有授权内完成自动项，仅为必要人工项提供中文操作清单。"
