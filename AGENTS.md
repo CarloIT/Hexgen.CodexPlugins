@@ -1,7 +1,7 @@
 # Hexgen.CodexPlugins 项目规则
 
 - 本仓库是 Hexgen 团队插件与技能的维护源，运行环境是 Codex 桌面端或 CLI。技能中的业务规范仅在对应任务范围内适用。
-- 仅维护 `hexgen-software-engineering` 插件，插件源使用同名标识，插件根目录位于 `plugins/hexgen-software-engineering/`；插件标识、目录名和市场条目名称必须一致。
+- 插件源标识为 `hexgen-team`，仅维护 `hexgen-software-engineering` 插件，插件根目录位于 `plugins/hexgen-software-engineering/`；插件标识、目录名和市场条目名称必须一致。
 - 修改已迁入的技能时编辑本仓库源码，保留完整的相对引用、模板和 UI 元数据；不要回写个人安装目录或 Codex 插件缓存。
 - 技能内容变更与插件包装变更分开说明，不借迁移或格式整理改变已批准的工作流程。
 - `README.md` 保存安装、更新、发布与故障处理方法；`CHANGELOG.md` 保存发布变更。阶段计划及待办需要落盘时统一写入 `PLAN.md`。

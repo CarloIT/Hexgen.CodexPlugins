@@ -31,7 +31,7 @@ function Resolve-RepositoryPath {
 
 $marketplacePath = Join-Path $repositoryRoot '.agents/plugins/marketplace.json'
 $marketplace = (Read-Utf8Text $marketplacePath) | ConvertFrom-Json
-Assert-Condition ($marketplace.name -eq 'hexgen-software-engineering') 'Unexpected marketplace name.'
+Assert-Condition ($marketplace.name -eq 'hexgen-team') 'Unexpected marketplace name.'
 Assert-Condition (-not [string]::IsNullOrWhiteSpace($marketplace.interface.displayName)) 'Missing marketplace display name.'
 $expectedPlugins = @{
     'hexgen-software-engineering' = @('dev-plan', 'dotnet-backend-standards', 'manual-acceptance-guide')

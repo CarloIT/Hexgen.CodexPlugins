@@ -1,7 +1,7 @@
 {
-  "name": "hexgen-software-engineering",
+  "name": "hexgen-team",
   "interface": {
-    "displayName": "Hexgen 软件工程规范"
+    "displayName": "Hexgen Team"
   },
   "plugins": [
     {

@@ -5,11 +5,11 @@ Hexgen 团队的 Codex 插件维护仓库。面向使用个人账号的工程师
 | 项目 | 标识 |
 |---|---|
 | Git 仓库 | [CarloIT/Hexgen.CodexPlugins](https://github.com/CarloIT/Hexgen.CodexPlugins) |
-| 插件源 | `hexgen-software-engineering` |
+| 插件源 | `hexgen-team` |
 | 软件工程插件 | `hexgen-software-engineering` |
 | 软件工程插件显示名称 | Hexgen 软件工程规范 |
 
-本仓库仅发布 `hexgen-software-engineering`，提供三个软件工程技能。插件源与插件使用同一标识，不再使用 Hexgen Team 名称层。展示分类为 `Developer Tools`；分类用于展示，不代替各技能的适用范围。Codex CLI 安装仍需要插件源配置，源中只包含这一个插件。
+本仓库通过 `hexgen-team` 插件源发布唯一插件 `hexgen-software-engineering`，提供三个软件工程技能。展示分类为 `Developer Tools`；分类用于展示，不代替各技能的适用范围。
 
 ## 包含的技能
 
@@ -50,7 +50,7 @@ Hexgen.CodexPlugins/
 
 ```powershell
 codex plugin marketplace add https://github.com/CarloIT/Hexgen.CodexPlugins.git --ref main
-codex plugin add hexgen-software-engineering@hexgen-software-engineering
+codex plugin add hexgen-software-engineering@hexgen-team
 ```
 
 先注册插件源，再安装插件；前一条失败时先解决原因。安装后在 CLI 或桌面端开启新任务，应看到“Hexgen 软件工程规范”的三个技能。桌面端与 CLI 应使用同一套本地 Codex 配置；不同设备、Windows 用户或自定义 `CODEX_HOME` 需要分别配置。
@@ -58,7 +58,7 @@ codex plugin add hexgen-software-engineering@hexgen-software-engineering
 可以用以下命令检查插件列表；该命令不会安装插件：
 
 ```powershell
-codex plugin list --marketplace hexgen-software-engineering --json
+codex plugin list --marketplace hexgen-team --json
 ```
 
 在新任务的技能选择器中选择对应技能，或使用包含插件前缀的名称，明确调用本插件提供的版本：
@@ -95,26 +95,24 @@ Codex IDE 扩展当前不支持插件；本仓库的插件安装流程面向桌�
 维护者和工程师使用相同的更新命令：
 
 ```powershell
-codex plugin marketplace upgrade hexgen-software-engineering
-codex plugin add hexgen-software-engineering@hexgen-software-engineering
+codex plugin marketplace upgrade hexgen-team
+codex plugin add hexgen-software-engineering@hexgen-team
 ```
 
 第一条刷新 Git 插件源快照，第二条安装对应插件版本，随后开启新任务。普通 `git pull` 只更新源码工作目录，不等于更新插件。发布或更新失败时保留错误信息，先确认分支、权限和源地址，不原样反复重装。
 
 ## 从旧结构迁移
 
-0.3.0 将插件源标识从 `hexgen-team` 改为 `hexgen-software-engineering`，删除 `hexgen-productivity` 及其中的两个 Grill Me 技能。Grill Me 改为个人技能独立安装，不再使用插件前缀调用。已有插件安装需要在新版本发布到 GitHub 后执行一次迁移：
+0.3.1 恢复 `hexgen-team` 插件源。已安装 0.3.0 同名源的用户，在新版本发布到 GitHub 后执行：
 
 ```powershell
-codex plugin list --marketplace hexgen-team --json
-codex plugin remove hexgen-productivity@hexgen-team
-codex plugin remove hexgen-software-engineering@hexgen-team
-codex plugin marketplace remove hexgen-team
+codex plugin remove hexgen-software-engineering@hexgen-software-engineering
+codex plugin marketplace remove hexgen-software-engineering
 codex plugin marketplace add https://github.com/CarloIT/Hexgen.CodexPlugins.git --ref main
-codex plugin add hexgen-software-engineering@hexgen-software-engineering
+codex plugin add hexgen-software-engineering@hexgen-team
 ```
 
-先核对列表，仅移除实际已安装的旧插件；每条命令成功后再执行下一条。迁移完成后开启新任务确认三个插件技能。修改本仓库源码不会自动执行这些操作，也不会清理个人目录中的旧技能。
+仍使用旧版 `hexgen-team` 源的用户，应先移除已安装的 `hexgen-productivity@hexgen-team`，再按上方团队更新命令更新插件源及软件工程插件。Grill Me 改为个人技能独立安装。每条命令成功后再执行下一条，完成后开启新任务确认三个插件技能。
 
 ## 本地试装与旧技能切换
 
@@ -128,9 +126,9 @@ try {
     $env:CODEX_HOME = $pluginTestConfig
     codex plugin marketplace add 'E:\Hexgen.Products\Hexgen.CodexPlugins'
     if ($LASTEXITCODE -ne 0) { throw '注册本地插件源失败' }
-    codex plugin add hexgen-software-engineering@hexgen-software-engineering
+    codex plugin add hexgen-software-engineering@hexgen-team
     if ($LASTEXITCODE -ne 0) { throw '安装插件失败' }
-    codex plugin list --marketplace hexgen-software-engineering --json
+    codex plugin list --marketplace hexgen-team --json
     if ($LASTEXITCODE -ne 0) { throw '读取插件列表失败' }
 } finally {
     $env:CODEX_HOME = $previousCodexHome

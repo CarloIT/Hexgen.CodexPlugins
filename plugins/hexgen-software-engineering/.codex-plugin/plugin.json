@@ -1,6 +1,6 @@
 {
   "name": "hexgen-software-engineering",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Hexgen 团队的软件工程工作流：分阶段开发计划、.NET 后端规范、自动验收与必要人工清单。",
   "author": {
     "name": "Hexgen"

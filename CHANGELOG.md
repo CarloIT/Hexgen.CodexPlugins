@@ -1,5 +1,10 @@
 # 变更记录
 
+## hexgen-software-engineering 0.3.1 - 2026-12-03
+
+- 恢复 `hexgen-team` 插件源标识，只保留 `hexgen-software-engineering` 插件及其三个技能。
+- 安装标识恢复为 `hexgen-software-engineering@hexgen-team`；从 0.3.0 同名插件源迁移时需移除旧安装并重新注册源。技能内容不变。
+
 ## hexgen-software-engineering 0.3.0 - 2026-12-03
 
 - 结构：移除 `hexgen-team` 名称层，插件源统一为 `hexgen-software-engineering`，仅保留同名软件工程插件；删除 `hexgen-productivity` 插件。
