@@ -31,15 +31,13 @@ function Resolve-RepositoryPath {
 
 $marketplacePath = Join-Path $repositoryRoot '.agents/plugins/marketplace.json'
 $marketplace = (Read-Utf8Text $marketplacePath) | ConvertFrom-Json
-Assert-Condition ($marketplace.name -eq 'hexgen-team') 'Unexpected marketplace name.'
+Assert-Condition ($marketplace.name -eq 'hexgen-software-engineering') 'Unexpected marketplace name.'
 Assert-Condition (-not [string]::IsNullOrWhiteSpace($marketplace.interface.displayName)) 'Missing marketplace display name.'
 $expectedPlugins = @{
     'hexgen-software-engineering' = @('dev-plan', 'dotnet-backend-standards', 'manual-acceptance-guide')
-    'hexgen-productivity' = @('grill-me-single', 'grill-me')
 }
 $expectedCategories = @{
     'hexgen-software-engineering' = 'Developer Tools'
-    'hexgen-productivity' = 'Productivity'
 }
 $actualPlugins = @($marketplace.plugins | Select-Object -ExpandProperty name)
 Assert-Condition (@(Compare-Object @($expectedPlugins.Keys) $actualPlugins).Count -eq 0) 'Unexpected plugin entry set.'
