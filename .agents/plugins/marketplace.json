@@ -1,7 +1,7 @@
 {
   "name": "hexgen-team",
   "interface": {
-    "displayName": "Hexgen Team"
+    "displayName": "Hexgen 团队插件"
   },
   "plugins": [
     {
