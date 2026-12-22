@@ -36,8 +36,7 @@ Hexgen.CodexPlugins/
 │       └── manual-acceptance-guide/
 ├── scripts/校验插件.ps1
 ├── AGENTS.md
-├── README.md
-└── CHANGELOG.md
+└── README.md
 ```
 
 市场条目中的 `./plugins/<插件标识>` 相对于仓库根目录。每个技能目录包含完整的 `SKILL.md`、引用文件、模板及 `agents/openai.yaml`。
@@ -80,7 +79,7 @@ Codex IDE 扩展当前不支持插件；本仓库的插件安装流程面向桌�
 ```
 
 1. 在 `plugins/hexgen-software-engineering/skills/<技能名>/` 修改源码及受影响的引用或模板。不要直接编辑 Codex 缓存作为团队变更。
-2. 调整受影响插件的独立版本，并在 `CHANGELOG.md` 标明插件及版本，记录行为、适用范围或包装变化。仅文案修正通常递增补丁版本；新增能力递增次版本；破坏既有工作约定的变更需明确说明升级影响。公开版本不复用。
+2. 调整受影响插件的独立版本，并在提交说明中记录行为、适用范围或包装变化。仅文案修正通常递增补丁版本；新增能力递增次版本；破坏既有工作约定的变更需明确说明升级影响。公开版本不复用。
 3. 从仓库根目录执行结构校验和差异检查：
 
    ```powershell

@@ -92,7 +92,7 @@ foreach ($entry in $marketplace.plugins) {
     $textFiles += @(Get-ChildItem -LiteralPath $pluginRoot -File -Recurse -Force | Select-Object -ExpandProperty FullName)
     Write-Output "PASS: plugin $($manifest.name) $($manifest.version); $($expectedSkills.Count) skills."
 }
-foreach ($fileName in @('README.md', 'AGENTS.md', 'CHANGELOG.md', '.gitattributes')) {
+foreach ($fileName in @('README.md', 'AGENTS.md', '.gitattributes')) {
     $textFiles += Join-Path $repositoryRoot $fileName
 }
 $localLinks = 0
