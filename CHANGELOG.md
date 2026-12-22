@@ -1,5 +1,10 @@
 # 变更记录
 
+## hexgen-software-engineering 0.3.2 - 2026-12-22
+
+- 补记开发计划技能精简、模型选型参考及 .NET 锁字段命名、异步方法和异常日志规范的更新。
+- 项目规则要求每次交付修改时自动升级受影响插件版本并更新变更记录，避免版本号不变导致安装缓存落后。
+
 ## hexgen-software-engineering 0.3.1 - 2026-12-03
 
 - 恢复 `hexgen-team` 插件源标识，只保留 `hexgen-software-engineering` 插件及其三个技能。
