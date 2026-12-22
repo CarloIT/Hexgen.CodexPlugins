@@ -39,9 +39,10 @@
 | 元素 | 规则 | 示例 |
 | --- | --- | --- |
 | 类型 / 方法 / 属性 / 事件 / 公共成员 | `PascalCase` | `AppHelper`、`GenerateId` |
-| 私有/受保护字段 | `_camelCase`（下划线前缀） | `_configuredServices`、`_instanceLock` |
+| 私有/受保护字段（下列专门规则除外） | `_camelCase`（下划线前缀） | `_configuredServices`、`_instanceLock` |
 | 局部变量 / 方法参数 | `camelCase` | `plainText`、`maxDepth` |
-| 常量 `const` / `static readonly` | `PascalCase` | `MaxDepth`、`DataCenterIdBit` |
+| 私有 `static readonly` 锁字段 | `_xxxLock` | `_connectionLock` |
+| 常量 `const` 及其他 `static readonly` 字段 | `PascalCase` | `MaxDepth`、`DataCenterIdBit` |
 | 接口 | `I` 前缀 | `IClone` |
 | 泛型参数 | `T` 或 `T` 前缀 | `T`、`TKey`、`TResult` |
 | 异步方法 | `Async` 后缀 | `SaveAsync`、`GetBeiJingTimeAsync` |
@@ -51,7 +52,7 @@
 
 - **扩展方法类统一命名 `XxxExtension`**（单数、拼写正确）。
 - **静态门面/帮助类用 `XxxHelper`**（`AESHelper`、`CacheHelper`）；**服务用 `XxxService`**。
-- **锁字段统一 `_xxxLock` 命名**（`_connectionLock`、`_instanceLock`、`_stateLock`）；不用 `_locker` / `_lock_Xxx`。
+- **锁字段命名**　私有 `static readonly` 锁字段统一使用 `_xxxLock`，如 `_connectionLock`。其他 `static readonly` 字段使用 `PascalCase`，包括私有非锁字段。实例锁和可变静态锁字段沿用 `_xxxLock`，如 `_instanceLock`。不使用 `_locker` 或 `_lock_Xxx`。
 - 不使用匈牙利命名；不使用拼音；缩写仅限广为人知者（`Id`、`Url`、`Http`、`Json`、`IP`），且作为单词时只首字母大写（`HttpRequest` 而非 `HTTPRequest`，但已固化的 `IP`/`OSS` 可整体大写——库内统一即可）。
 - **词级缩写白名单**：`Error`→`Err`、`Message`→`Msg`（如 `ErrCode`、`ErrMsg`）；一旦采用须全库统一，不与全称混用。扩充白名单前先确认。
 - 命名要可读、自解释；宁可长一点也不要含糊（`firstDifferentItem` 优于 `fdi`）。
@@ -145,7 +146,8 @@
   ```csharp
   throw new InvalidOperationException($"已进行服务配置，禁止重复调用 {nameof(ConfigureServices)}。");
   ```
-- **面向用户的报错话术统一**（如“……请联系软件厂商/系统管理员”）。生产环境对外返回通用消息与 correlation id；异常详情和堆栈写日志，仅开发环境按需返回细节。
+- **对外响应**　面向用户的错误信息应清晰、可理解，保留现有项目的错误响应契约。生产环境对外响应不得暴露内部异常详情及堆栈。
+- **异常记录**　非预期异常应在适当的异常处理边界记录异常类型、异常消息、内部异常链、调用堆栈及必要的业务上下文，避免多层重复记录。生产环境保留现场故障排查能力。敏感信息处理和日志可见范围遵循 §12。
 - **判空优先 `is null` / `is not null`**，避免自定义 `==` / `!=` 运算符影响判空；普通值比较仍用 `==`。
 - **禁用 property pattern（属性模式）**：不写 `obj is { IsValid: true }` / `obj is not { IsValid: true }`，改为判空加属性访问：
   ```csharp
@@ -196,7 +198,7 @@
   ```csharp
   [HttpPost]
   [ApiExtension(AutoLog = true)]
-  public async Task<ApiResponse> Upload(IFormFile file)
+  public async Task<ApiResponse> UploadAsync(IFormFile file)
       => await OSSHelper.UploadAsync(file).ConfigureAwait(false);
   ```
 - **API 用 `ControllerBase`**（无需视图），MVC 页面才用 `Controller`。
@@ -228,7 +230,9 @@
 - **对称加密优先认证加密（AES-GCM）**；同一密钥下 nonce 不得重复，必须验证认证标签；避免 ECB，CBC 必须配合可靠的完整性校验。参见 [AesGcm.Encrypt](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.aesgcm.encrypt)。
 - **密钥来源分开处理**：随机加密密钥使用密码学安全随机源或受管理密钥；只有从口令派生密钥时才使用 PBKDF2 等适当 KDF，并生成随机盐。盐与 IV/nonce 用途不同，IV/nonce 的生成和长度遵循所选算法。
 - **SQL 值参数化**：ORM 查询也要检查所用 API；原生 SQL、插值和动态条件不能仅凭“用了 ORM”视为安全。表名、列名等不可作为值参数的位置使用可信映射或白名单，不拼接未验证输入。
-- 最小权限；敏感配置（连接串、密钥）不以明文入库、不入仓库，使用配置/密钥管理。日志和错误响应不泄露敏感值或内部堆栈，见 §6。
+- 最小权限。敏感配置（连接串、密钥）不以明文入库、不入仓库，使用配置/密钥管理。
+- **敏感信息脱敏**　日志不得记录明文密码、密钥、访问令牌、完整连接字符串等敏感信息。写入前必须脱敏，异常对象及其内部异常、业务上下文同样适用。对外响应不得泄露敏感信息。
+- **按实际可见范围处理**　内部技术诊断日志允许保留脱敏后的异常详情和调用堆栈，但应限制访问权限。对外响应及普通用户可见的日志不得暴露内部异常详情和调用堆栈。按实际可见范围判断，不能仅按开发或生产环境区分。沿用项目现有日志机制，不强制建立两套日志系统，不新增日志框架或第三方依赖。异常记录边界见 §6。
 
 ## 13. 程序入口最佳实践
 
