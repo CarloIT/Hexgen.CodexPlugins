@@ -34,7 +34,7 @@ $marketplace = (Read-Utf8Text $marketplacePath) | ConvertFrom-Json
 Assert-Condition ($marketplace.name -eq 'hexgen-team') 'Unexpected marketplace name.'
 Assert-Condition (-not [string]::IsNullOrWhiteSpace($marketplace.interface.displayName)) 'Missing marketplace display name.'
 $expectedPlugins = @{
-    'hexgen-software-engineering' = @('dev-plan', 'dotnet-backend-standards', 'manual-acceptance-guide')
+    'hexgen-software-engineering' = @('dev-plan', 'direction-review', 'dotnet-backend-standards', 'manual-acceptance-guide')
 }
 $expectedCategories = @{
     'hexgen-software-engineering' = 'Developer Tools'
@@ -55,6 +55,10 @@ foreach ($entry in $marketplace.plugins) {
     $manifestPath = Join-Path $pluginRoot '.codex-plugin/plugin.json'
     $manifestText = Read-Utf8Text $manifestPath
     $manifest = $manifestText | ConvertFrom-Json
+    $agyManifestPath = Join-Path $pluginRoot 'plugin.json'
+    $agyManifest = (Read-Utf8Text $agyManifestPath) | ConvertFrom-Json
+    Assert-Condition ($agyManifest.name -eq $manifest.name) 'Antigravity and Codex plugin names differ.'
+    Assert-Condition ($agyManifest.version -eq $manifest.version) 'Antigravity and Codex plugin versions differ.'
     Assert-Condition ($manifest.name -eq $entry.name) 'Plugin name and marketplace entry differ.'
     Assert-Condition ((Split-Path $pluginRoot -Leaf) -eq $manifest.name) 'Plugin directory and manifest name differ.'
     Assert-Condition ($manifest.version -cmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$') 'Invalid version format.'

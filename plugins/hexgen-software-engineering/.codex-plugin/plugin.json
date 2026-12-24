@@ -1,7 +1,7 @@
 {
   "name": "hexgen-software-engineering",
-  "version": "0.3.6",
-  "description": "Hexgen 团队的软件工程工作流：分阶段开发计划、.NET 后端规范、自动验收与必要人工清单。",
+  "version": "0.4.0",
+  "description": "Hexgen 团队的软件工程工作流：分阶段开发计划、方向性审查（显式调用）、.NET 后端规范、自动验收与必要人工清单。",
   "author": {
     "name": "Hexgen"
   },
@@ -9,8 +9,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Hexgen 软件工程规范",
-    "shortDescription": "开发计划、.NET 规范与自动优先验收。",
-    "longDescription": "面向使用 Codex 桌面端或 CLI 的 Hexgen 工程师，提供分阶段开发计划、.NET 后端规范、自动验收与必要人工清单。AI 在授权内执行可自动验收项，仅将不可替代的动作、判断或签收交给人工；各技能按任务范围触发，尊重用户授权和项目规则。",
+    "shortDescription": "开发计划、方向性审查、.NET 规范与自动优先验收。",
+    "longDescription": "面向使用 Codex 桌面端、CLI 或 Antigravity 的 Hexgen 工程师，提供分阶段开发计划、方向性审查（仅手动显式调用）、.NET 后端规范、自动验收与必要人工清单。AI 在授权内执行可自动验收项，仅将不可替代的动作、判断或签收交给人工；各技能按任务范围与触发策略生效，尊重用户授权和项目规则。",
     "developerName": "Hexgen",
     "category": "Developer Tools",
     "capabilities": ["Read", "Write"],

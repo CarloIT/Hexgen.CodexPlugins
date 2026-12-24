@@ -9,17 +9,18 @@ Hexgen 团队的 Codex 插件维护仓库。面向使用个人账号的工程师
 | 软件工程插件 | `hexgen-software-engineering` |
 | 软件工程插件显示名称 | Hexgen 软件工程规范 |
 
-本仓库通过 `hexgen-team` 插件源发布唯一插件 `hexgen-software-engineering`，提供三个软件工程技能。展示分类为 `Developer Tools`；分类用于展示，不代替各技能的适用范围。
+本仓库通过 `hexgen-team` 插件源发布唯一插件 `hexgen-software-engineering`，提供四个软件工程技能。展示分类为 `Developer Tools`；分类用于展示，不代替各技能的适用范围。
 
 ## 包含的技能
 
 | 技能 | 适用工作 | 主要边界 |
 |---|---|---|
 | [dev-plan](plugins/hexgen-software-engineering/skills/dev-plan/SKILL.md) | 开发、优化、重构、迭代的分阶段计划 | 不用于 PRD 或单次小改动的临时待办 |
+| [direction-review](plugins/hexgen-software-engineering/skills/direction-review/SKILL.md) | 阶段或变更的只读方向性审查（方向偏离、目标对齐、关键漏做、范围蔓延、过度防御） | 仅手动显式调用（禁止自动触发）；不审编程规范、代码风格与微观性能 |
 | [dotnet-backend-standards](plugins/hexgen-software-engineering/skills/dotnet-backend-standards/SKILL.md) | .NET 后端设计、实现、审查、测试与排障 | 不用于纯前端或非 .NET 任务；混合任务仅约束后端部分 |
 | [manual-acceptance-guide](plugins/hexgen-software-engineering/skills/manual-acceptance-guide/SKILL.md) | 自动验收、必要人工清单及结果登记 | AI 在授权内完成自动项；人工仅保留有具体理由的操作、判断或签收 |
 
-这三个技能会按请求匹配，也可显式选择。跨项目安装不表示每条请求都要执行所有技能。项目 `AGENTS.md` 保存项目长期规则；仅将规则放在本插件仓库中，不会自动把它们分发为其他项目的全局指令。
+其中 `dev-plan`、`dotnet-backend-standards`、`manual-acceptance-guide` 会按请求匹配或显式选择；`direction-review` 默认禁止自动触发，仅在用户手动显式指定（如 Antigravity 中 `/direction-review` 或 Codex 中 `$direction-review`）时生效。跨项目安装不表示每条请求都要执行所有技能。项目 `AGENTS.md` 保存项目长期规则；仅将规则放在本插件仓库中，不会自动把它们分发为其他项目的全局指令。
 
 软件工程插件默认自动验收优先：能自动执行且能覆盖目标的项目，由 AI 在实施或验收授权内跑完并留证，不只交脚本让作者代跑。界面、长时间运行和真实设备不自动归人工；人工项逐项说明不可替代理由，仅要求最小动作，后续自动步骤仍由 AI 完成。环境/工具缺失先说明并处理最小缺口，不直接转嫁整套验收。人工为零且全部门槛满足时无需手测；必要签收和明确人工门槛仍按授权处理，模拟证据不冒充真实环境。仅请求计划或手册不会扩大为运行产品测试。
 
@@ -30,8 +31,10 @@ Hexgen.CodexPlugins/
 ├── .agents/plugins/marketplace.json
 ├── plugins/hexgen-software-engineering/
 │   ├── .codex-plugin/plugin.json
+│   ├── plugin.json
 │   └── skills/
 │       ├── dev-plan/
+│       ├── direction-review/
 │       ├── dotnet-backend-standards/
 │       └── manual-acceptance-guide/
 ├── scripts/校验插件.ps1
@@ -52,7 +55,7 @@ codex plugin marketplace add https://github.com/CarloIT/Hexgen.CodexPlugins.git 
 codex plugin add hexgen-software-engineering@hexgen-team
 ```
 
-先注册插件源，再安装插件；前一条失败时先解决原因。安装后在 CLI 或桌面端开启新任务，应看到“Hexgen 软件工程规范”的三个技能。桌面端与 CLI 应使用同一套本地 Codex 配置；不同设备、Windows 用户或自定义 `CODEX_HOME` 需要分别配置。
+先注册插件源，再安装插件；前一条失败时先解决原因。安装后在 CLI 或桌面端开启新任务，应看到“Hexgen 软件工程规范”的四个技能。桌面端与 CLI 应使用同一套本地 Codex 配置；不同设备、Windows 用户或自定义 `CODEX_HOME` 需要分别配置。
 
 可以用以下命令检查插件列表；该命令不会安装插件：
 
@@ -64,6 +67,7 @@ codex plugin list --marketplace hexgen-team --json
 
 ```text
 使用 $hexgen-software-engineering:dev-plan，为当前已确认的需求编写分阶段开发计划。
+使用 $hexgen-software-engineering:direction-review，对指定阶段做只读方向性审查（只查方向偏离、目标对齐、漏做、范围蔓延与过度防御）。
 使用 $hexgen-software-engineering:dotnet-backend-standards，审查当前任务涉及的 .NET 后端改动。
 使用 $hexgen-software-engineering:manual-acceptance-guide，在已有授权内完成当前变更的自动验收，仅为必要人工项提供中文操作清单。
 ```
@@ -111,7 +115,7 @@ codex plugin marketplace add https://github.com/CarloIT/Hexgen.CodexPlugins.git 
 codex plugin add hexgen-software-engineering@hexgen-team
 ```
 
-仍使用旧版 `hexgen-team` 源的用户，应先移除已安装的 `hexgen-productivity@hexgen-team`，再按上方团队更新命令更新插件源及软件工程插件。Grill Me 改为个人技能独立安装。每条命令成功后再执行下一条，完成后开启新任务确认三个插件技能。
+仍使用旧版 `hexgen-team` 源的用户，应先移除已安装的 `hexgen-productivity@hexgen-team`，再按上方团队更新命令更新插件源及软件工程插件。Grill Me 改为个人技能独立安装。每条命令成功后再执行下一条，完成后开启新任务确认四个插件技能。
 
 ## 本地试装与旧技能切换
 
@@ -134,7 +138,7 @@ try {
 }
 ```
 
-仓库路径是维护者当前示例，其他机器换成实际仓库根目录。该脚本只在临时配置中试装，最后恢复当前 PowerShell 的原环境变量；测试文件保留在 `$pluginTestConfig` 便于排查，日常 Codex 不会因此安装插件。需要验证实际技能发现时，让隔离的 Codex App Server 执行 `skills/list`，分别查询仓库目录和无关项目目录；应发现三个来自 `hexgen-software-engineering` 的启用技能，错误列表为空，不含 Grill Me。
+仓库路径是维护者当前示例，其他机器换成实际仓库根目录。该脚本只在临时配置中试装，最后恢复当前 PowerShell 的原环境变量；测试文件保留在 `$pluginTestConfig` 便于排查，日常 Codex 不会因此安装插件。需要验证实际技能发现时，让隔离的 Codex App Server 执行 `skills/list`，分别查询仓库目录和无关项目目录；应发现四个来自 `hexgen-software-engineering` 的启用技能（其中 `direction-review` 的隐式触发策略关闭），错误列表为空，不含 Grill Me。
 
 日常使用按“工程师首次安装”配置 Git 来源。已在日常配置注册同名本地源时，先用 `codex plugin marketplace list --json` 核对来源，再明确切换；`marketplace upgrade` 用于刷新 Git 来源，不会把本地来源转换成 Git 来源。
 
@@ -148,7 +152,7 @@ Grill Me 不随本插件分发。需要时使用 Codex 的 `skill-installer`，�
 
 ## 校验与文件格式
 
-`scripts/校验插件.ps1` 使用 PowerShell 和 .NET 内置功能，无第三方依赖，需要在允许执行本地脚本的 PowerShell 环境中运行。它检查市场与插件标识、版本基本格式、必要字段、一个插件的三个技能入口与 UI 元数据、本地 Markdown 引用、UTF-8 无 BOM 和文件内行尾一致性。它不实现完整 YAML/schema 校验，也不调用模型、不安装插件、不连接外部服务。
+`scripts/校验插件.ps1` 使用 PowerShell 和 .NET 内置功能，无第三方依赖，需要在允许执行本地脚本的 PowerShell 环境中运行。它检查市场与插件标识、双清单版本一致性与基本格式、必要字段、一个插件的四个技能入口与 UI 元数据、本地 Markdown 引用、UTF-8 无 BOM 和文件内行尾一致性。它不实现完整 YAML/schema 校验，也不调用模型、不安装插件、不连接外部服务。
 
 插件打包首次交付及结构变更，应另用 Codex 在隔离配置中实际安装并读取技能列表。若安装环境提供 plugin-creator / skill-creator 的校验脚本，也应运行；其 Python YAML 依赖不可用时要如实记录，并用 Codex 实际解析结果验证发现行为。
 

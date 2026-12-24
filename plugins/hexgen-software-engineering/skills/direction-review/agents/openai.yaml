@@ -1,0 +1,7 @@
+interface:
+  display_name: "方向性审查"
+  short_description: "仅显式调用：只审方向偏离、目标对齐、关键漏做、范围蔓延与过度防御，不审编码风格与微观性能"
+  default_prompt: "使用 $direction-review 对指定阶段或变更做只读方向性审查：只查方向偏离、目标对齐、漏做、范围蔓延与过度防御，不审编码风格与微观性能。"
+
+policy:
+  allow_implicit_invocation: false

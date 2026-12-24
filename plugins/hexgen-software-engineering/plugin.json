@@ -1,15 +1,15 @@
 {
   "name": "hexgen-software-engineering",
   "displayName": "Hexgen 软件工程规范",
-  "version": "0.3.6",
-  "description": "Hexgen 团队的软件工程工作流：分阶段开发计划、.NET 后端规范、自动验收与必要人工清单。",
+  "version": "0.4.0",
+  "description": "Hexgen 团队的软件工程工作流：分阶段开发计划、方向性审查（显式调用）、.NET 后端规范、自动验收与必要人工清单。",
   "author": {
     "name": "Hexgen"
   },
   "repository": "https://github.com/CarloIT/Hexgen.CodexPlugins",
   "suggestedPrompts": [
     "使用 dev-plan，为当前已确认的需求编写分阶段开发计划。",
-    "使用 dotnet-backend-standards，审查当前任务涉及的 .NET 后端改动。",
+    "使用 /direction-review，对指定阶段做只读方向性审查（只查方向偏离、漏做、范围蔓延与过度防御）。",
     "使用 manual-acceptance-guide，在已有授权内完成当前变更的自动验收，仅为必要人工项提供中文操作清单。"
   ]
 }
