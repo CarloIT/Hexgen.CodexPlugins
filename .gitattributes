@@ -1,5 +1,2 @@
-# Default for new repository text files; keep imported skills' original endings.
+# Repository text files use UTF-8 without BOM and CRLF.
 * text=auto eol=crlf
-plugins/hexgen-software-engineering/skills/dev-plan/SKILL.md text eol=lf
-plugins/hexgen-software-engineering/skills/dev-plan/references/template.md text eol=lf
-plugins/hexgen-software-engineering/skills/dotnet-backend-standards/** text eol=lf
