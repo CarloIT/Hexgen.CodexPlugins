@@ -16,7 +16,7 @@ Hexgen 团队的 Codex 插件维护仓库。面向使用个人账号的工程师
 | 技能 | 适用工作 | 主要边界 |
 |---|---|---|
 | [dev-plan](plugins/hexgen-software-engineering/skills/dev-plan/SKILL.md) | 开发、优化、重构、迭代的分阶段计划 | 不用于 PRD 或单次小改动的临时待办 |
-| [direction-review](plugins/hexgen-software-engineering/skills/direction-review/SKILL.md) | 阶段或变更的只读方向性审查（方向偏离、目标对齐、关键漏做、范围蔓延、过度防御） | 仅手动显式调用（禁止自动触发）；不审编程规范、代码风格与微观性能 |
+| [direction-review](plugins/hexgen-software-engineering/skills/direction-review/SKILL.md) | 阶段或变更的方向性审查（源码只读，查方向偏离、目标对齐、关键漏做、范围蔓延、过度防御；放行自动登记 `PLAN.md`） | 仅手动显式调用（禁止自动触发）；不审编程规范、代码风格与微观性能 |
 | [dotnet-backend-standards](plugins/hexgen-software-engineering/skills/dotnet-backend-standards/SKILL.md) | .NET 后端设计、实现、审查、测试与排障 | 不用于纯前端或非 .NET 任务；混合任务仅约束后端部分 |
 | [manual-acceptance-guide](plugins/hexgen-software-engineering/skills/manual-acceptance-guide/SKILL.md) | 自动验收、必要人工清单及结果登记 | AI 在授权内完成自动项；人工仅保留有具体理由的操作、判断或签收 |
 
@@ -67,7 +67,7 @@ codex plugin list --marketplace hexgen-team --json
 
 ```text
 使用 $hexgen-software-engineering:dev-plan，为当前已确认的需求编写分阶段开发计划。
-使用 $hexgen-software-engineering:direction-review，对指定阶段做只读方向性审查（只查方向偏离、目标对齐、漏做、范围蔓延与过度防御）。
+使用 $hexgen-software-engineering:direction-review，对指定阶段做方向性审查（源码只读，只查方向偏离、目标对齐、漏做、范围蔓延与过度防御）。
 使用 $hexgen-software-engineering:dotnet-backend-standards，审查当前任务涉及的 .NET 后端改动。
 使用 $hexgen-software-engineering:manual-acceptance-guide，在已有授权内完成当前变更的自动验收，仅为必要人工项提供中文操作清单。
 ```
