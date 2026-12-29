@@ -34,7 +34,7 @@ $marketplace = (Read-Utf8Text $marketplacePath) | ConvertFrom-Json
 Assert-Condition ($marketplace.name -eq 'hexgen-team') 'Unexpected marketplace name.'
 Assert-Condition (-not [string]::IsNullOrWhiteSpace($marketplace.interface.displayName)) 'Missing marketplace display name.'
 $expectedPlugins = @{
-    'hexgen-software-engineering' = @('dev-plan', 'direction-review', 'dotnet-backend-standards', 'manual-acceptance-guide')
+    'hexgen-software-engineering' = @('dev-plan', 'direction-review', 'dotnet-backend-standards', 'manual-acceptance-guide', 'overdesign-review')
 }
 $expectedCategories = @{
     'hexgen-software-engineering' = 'Developer Tools'

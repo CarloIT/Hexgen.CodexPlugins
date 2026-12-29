@@ -1,0 +1,7 @@
+interface:
+  display_name: "反过度设计审查"
+  short_description: "仅显式调用：审查设计与计划是否存在超前预埋、边缘镀金、默认误伤或契约膨胀，并区分必要工程厚度"
+  default_prompt: "使用 $overdesign-review 对当前 DESIGN.md 与 PLAN.md 做反过度设计审查（严格只读）：排查假想需求预埋、极端边缘镀金、默认行为误伤与冗余兜底，同时标出应保留的核心基石。"
+
+policy:
+  allow_implicit_invocation: false
